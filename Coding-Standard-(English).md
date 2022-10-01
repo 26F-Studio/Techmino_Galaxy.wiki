@@ -10,15 +10,15 @@ Note: certain code, like code in applets and external libraries, do not need to 
 
 # Naming conventions
 
-| Variable type | Naming style |
-|---------------|--------------|
-| Library       | `ALLCAPS`    |
-| Library functions | `smallCamelCase` |
-| Local functions | `_underscoreAndSmallCamelCase` |
-| Global variables | `ALLCAPS` |
-| Global functions | `smallCamelCase` |
-| Local variables that need readable names | `smallCamelCase` |
-| Simple local variables | initial letters of multiple words, or one single uppercase letter |
+| Variable type                            | Naming style                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| Library                                  | `ALLCAPS`                                                       |
+| Library functions                        | `smallCamelCase`                                                |
+| Local functions                          | `_underscoreAndSmallCamelCase`                                  |
+| Global variables                         | `ALLCAPS`                                                       |
+| Global functions                         | `smallCamelCase`                                                |
+| Local variables that need readable names | `smallCamelCase`                                                |
+| Simple local variables                   | initial letters of multiple words, or one single uppercase letter |
 
 # Common code block formats
 
@@ -128,7 +128,7 @@ GC.DO{100,40
 
 ## Regex tool for reducing space
 
-Use regex replace, replace `\s([,+\-*/=()\[\]{}><"']|==|>=|<=|~=|\.\.)|([,+\-*/=()\[\]{}><"']|==|>=|<=|~=|\.\.)\s` with `$1$2`
+Use regex replace, replace `\s([,+\-*/=><"']|==|>=|<=|~=|\.\.)|([,+\-*/=><"']|==|>=|<=|~=|\.\.)\s` with `$1$2`
 
 - NOTE: This WILL affect indentation. You can convert the indentation to tab, replace, then convert back.
 - NOTE: This WILL trim off leading and trailing spaces in a string literal.
