@@ -69,16 +69,16 @@ end
 # Comments
 
 ```lua
-singleLineOfCode()--comment 1
+singleLineOfCode()-- comment 1
 ```
 
 ```lua
---comment 2
+-- comment 2
 Function definition or code block
 ```
 
 ```lua
---[[Better begin with a short description so that can preview when folded
+--[[ Better begin with a short description so that can preview when folded
     Prefer leaving out the = sign whenever possible
     Comment content
 ]]
