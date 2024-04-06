@@ -87,30 +87,47 @@ Function definition or code block
 
 # Strings
 
-- Text that might be displayed to players (or debug information for devs): use "double quote"
-- Strings that only exist in code and never displayed: use 'single quote'
-- `[[double square brackets]]` (leave out the `=` whenever possible) for large chunks of text
+- "double quote": Text that might be read by players or developers
+- 'single quote': Strings that only exist in code and never displayed
+- `[[double square brackets]]` (leave out the `=` whenever possible): Large chunks of text
 
 # Code compacting
 
-## Reduce spaces: do not add space in these places
+This section does not apply to：
 
-- After comma
-- Around an operator
-- Before an opening parenthesis
-- After an ending parenthesis
+- Imported Lua libraries and may retain the original author's code style
+- "Syntax Comments" lines starting with `---@xxx`
+- Data code with large blocks aligned with spaces
 
-*(Translator's note: here are some examples so that it's more obvious what we are talking about.)*
+## Reduce spaces
+
+- Do not add space around comma and (non-word) operator
 
 ```diff
-- someFunc(a, b, c)
-+ someFunc(a,b,c)
+- func(a, b, c)
++ func(a,b,c)
 
 - x = 1 / (2 + 3)
 + x=1/(2+3)
+```
 
-- if someFunc() then
-+ if someFunc()then
+Except:
+
+- After "--"
+- After "function" of nameless function
+
+```lua
+-- Comment
+f=function() end
+```
+
+## Merging line
+
+- Merge multiple lines if it makes code looks more clear
+
+```lua
+a=5;  func(a)
+b=10; func(b)
 ```
 
 ## Reduce parenthesis
@@ -120,7 +137,7 @@ Function definition or code block
 - then omit the parenthesis. For example,
 
 ```lua
-GC.DO{100,40
+GC.execute{100,40
     {'print',"Hello",0,0},
     {'print',"World",0,20},
 }
@@ -131,11 +148,12 @@ GC.DO{100,40
 Use regex replace, replace `\s([,+\-*/=><"']|==|>=|<=|~=|\.\.)|([,+\-*/=><"']|==|>=|<=|~=|\.\.)\s` with `$1$2`
 
 - NOTE: This WILL affect indentation. You can convert the indentation to tab, replace, then convert back.
-- NOTE: This WILL trim off leading and trailing spaces in a string literal.
+- NOTE: This WILL trim off leading and trailing spaces in a string literal. You can remove `'` and `"` in the expression
+- NOTE: This WILL trim off leading and trailing spaces around `--`. You can remove `-` in the expression
 
 # Goto
 
-## All GOTO tags need to use one of the following prefixes:
+All GOTO tags need to use one of the following prefixes
 
 - `BREAK_`: similar to `break` in other languages, break out of loops (can break out any number of layers; may skip code in the rest of the loop)
 - `CONTINUE_`: similar to `continue` in other languages, skip to end of loop to execute the next loop
